@@ -1,71 +1,458 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المايسترو</title>
-<style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#10251d;
-  color:white;
-  text-align:center;
-}
-.container{
-  max-width:500px;
-  margin:auto;
-  padding:50px 20px;
-}
-h1{
-  color:#d4af37;
-  font-size:42px;
-}
-p{
-  font-size:20px;
-  line-height:1.8;
-}
-.download{
-  display:block;
-  margin:35px auto;
-  padding:18px;
-  background:#d4af37;
-  color:#10251d;
-  text-decoration:none;
-  border-radius:14px;
-  font-size:22px;
-  font-weight:bold;
-}
-.download:active{
-  transform:scale(.97);
-}
-.footer{
-  margin-top:50px;
-  color:#bbb;
-  font-size:14px;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>المايسترو | منصة التاريخ التعليمية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-
 <body>
-<div class="container">
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-<h1>المايسترو</h1>
+  <!-- 1. شاشة البداية (Splash / Onboarding) -->
+  <section id="screen-welcome" class="screen active">
+    <div class="welcome-bg-pattern"></div>
+    <div class="welcome-container">
+      <div class="brand-badge">منصة تعليمية متكاملة</div>
+      <div class="app-icon-wrap">
+        <img src="./assets/icon.svg" alt="أيقونة المايسترو" class="app-icon-lg" />
+      </div>
+      <h1 class="welcome-title">المايسترو</h1>
+      <p class="welcome-subtitle">التاريخ أصبح سهلاً مع المايسترو</p>
+      <p class="welcome-desc">
+        رحلتك نحو فهم التاريخ بعمق وتحقيق الدرجة النهائية تبدأ من هنا. امتحانات تفاعلية بالتصحيح التلقائي، مذكرات شاملة، وفيديوهات شرح عالية الجودة في مكان واحد.
+      </p>
 
-<p>
-تطبيق المايسترو التعليمي<br>
-هتتعلم التاريخ ببساطة 📚
-</p>
+      <div class="welcome-highlights">
+        <div class="highlight-pill">🏛️ شرح مبسط للتاريخ</div>
+        <div class="highlight-pill">📝 امتحانات وتصحيح فوري</div>
+        <div class="highlight-pill">📚 مذكرات وفيديوهات</div>
+      </div>
 
-<a class="download"
-href="https://github.com/gwgdggeh-hue/AlMaystro/releases/download/v1.0.0/app-debug.apk">
-تحميل التطبيق APK
-</a>
+      <button id="btn-welcome-start" class="btn btn-primary btn-lg btn-block">
+        ابدأ الآن
+        <span class="btn-arrow">←</span>
+      </button>
+    </div>
+  </section>
 
-<p class="footer">
-تطبيق مجاني • الإصدار 1.0.0
-</p>
+  <!-- 2. شاشة اختيار الدور -->
+  <section id="screen-role" class="screen">
+    <div class="auth-container">
+      <button class="btn-back" data-back="screen-welcome">→ رجوع</button>
+      <div class="auth-header">
+        <img src="./assets/icon.svg" alt="المايسترو" class="app-icon-sm" />
+        <h2>اختر حسابك للمتابعة</h2>
+        <p>حدد هل أنت طالب أم مدرس للدخول إلى لوحتك المخصصة</p>
+      </div>
 
-</div>
+      <div class="role-grid">
+        <button id="btn-choose-student" class="role-card">
+          <div class="role-icon">🎓</div>
+          <div class="role-info">
+            <h3>أنا طالب</h3>
+            <p>دخول الامتحانات، تحميل المذكرات، ومشاهدة الفيديوهات</p>
+          </div>
+          <span class="role-arrow">←</span>
+        </button>
+
+        <button id="btn-choose-teacher" class="role-card role-card-teacher">
+          <div class="role-icon">👨‍🏫</div>
+          <div class="role-info">
+            <h3>أنا مدرس</h3>
+            <p>إنشاء كود خاص، إضافة الامتحانات والمذكرات والفيديوهات</p>
+          </div>
+          <span class="role-arrow">←</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. شاشة دخول المدرس -->
+  <section id="screen-teacher-login" class="screen">
+    <div class="auth-container">
+      <button class="btn-back" data-back="screen-role">→ رجوع</button>
+      <div class="auth-header">
+        <div class="role-badge-lg">👨‍🏫 بوابة المدرس</div>
+        <h2>تسجيل دخول المدرس</h2>
+        <p>أدخل اسمك وكود التفعيل الخاص بالمبرمج للدخول إلى لوحة التحكم</p>
+      </div>
+
+      <form id="form-teacher-login" class="card form-card">
+        <div class="form-group">
+          <label for="teacher-name-input">اسم المدرس</label>
+          <input type="text" id="teacher-name-input" placeholder="مثال: أ. محمد أحمد" required />
+        </div>
+        <div class="form-group">
+          <label for="teacher-dev-code-input">كود التفعيل (كود المبرمج)</label>
+          <input type="password" id="teacher-dev-code-input" inputmode="numeric" placeholder="أدخل كود التفعيل" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">ابدأ الآن</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. شاشة دخول الطالب -->
+  <section id="screen-student-login" class="screen">
+    <div class="auth-container">
+      <button class="btn-back" data-back="screen-role">→ رجوع</button>
+      <div class="auth-header">
+        <div class="role-badge-lg student">🎓 بوابة الطالب</div>
+        <h2>تسجيل دخول الطالب</h2>
+        <p>أدخل اسمك وكود المدرس الخاص بك للوصول إلى الدروس والامتحانات</p>
+      </div>
+
+      <form id="form-student-login" class="card form-card">
+        <div class="form-group">
+          <label for="student-name-input">اسم الطالب</label>
+          <input type="text" id="student-name-input" placeholder="اكتب اسمك ثلاثي" required />
+        </div>
+        <div class="form-group">
+          <label for="student-teacher-code-input">كود المدرس</label>
+          <input type="text" id="student-teacher-code-input" placeholder="أدخل الكود الذي أعطاه لك المدرس" required />
+          <small class="hint-text">للتجربة السريعة يمكنك استخدام الكود التجريبي: <strong>HIST2026</strong></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">ابدأ الآن</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. لوحة تحكم المدرس -->
+  <section id="screen-teacher-dash" class="screen dashboard-screen">
+    <header class="dash-header">
+      <div class="dash-brand">
+        <img src="./assets/icon.svg" alt="المايسترو" class="app-icon-xs" />
+        <div>
+          <h2 id="teacher-greeting">مرحباً بك</h2>
+          <span class="sub-tag">لوحة تحكم المدرس</span>
+        </div>
+      </div>
+      <button id="btn-teacher-logout" class="btn-icon-outline" title="تسجيل الخروج">خروج</button>
+    </header>
+
+    <main class="dash-main">
+      <!-- شريط كود المدرس المستقل -->
+      <div class="teacher-code-banner card">
+        <div class="code-banner-info">
+          <span class="label-sm">كودك الخاص للطلاب (كل مدرس مستقل بكوده)</span>
+          <div class="code-display-row">
+            <strong id="teacher-own-code-display" class="code-pill">---</strong>
+            <button id="btn-copy-teacher-code" class="btn btn-sm btn-outline">نسخ الكود</button>
+          </div>
+        </div>
+        <form id="form-teacher-own-code" class="code-edit-row">
+          <input type="text" id="teacher-own-code-input" placeholder="اكتب كودك الخاص (مثلاً: ALI2026)" required />
+          <button type="submit" class="btn btn-sm btn-gold">حفظ / تحديث الكود</button>
+        </form>
+      </div>
+
+      <!-- تبويب 1: إضافة امتحان -->
+      <div id="t-tab-exams" class="tab-panel active">
+        <div class="card">
+          <div class="card-header-row">
+            <h3 id="exam-form-title">➕ إضافة امتحان جديد</h3>
+            <button id="btn-cancel-edit-exam" class="btn btn-sm btn-outline hidden">إلغاء التعديل</button>
+          </div>
+
+          <form id="form-create-exam">
+            <input type="hidden" id="edit-exam-id" value="" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="exam-name">اسم الامتحان</label>
+                <input type="text" id="exam-name" placeholder="مثال: امتحان الفصل الأول" required />
+              </div>
+              <div class="form-group">
+                <label for="exam-score">درجة الامتحان</label>
+                <input type="number" id="exam-score" min="1" placeholder="مثال: 20" required />
+              </div>
+              <div class="form-group">
+                <label for="exam-time">وقت الامتحان (بالدقائق)</label>
+                <input type="number" id="exam-time" min="1" placeholder="مثال: 30" required />
+              </div>
+              <div class="form-group">
+                <label for="exam-code">كود الامتحان</label>
+                <input type="text" id="exam-code" placeholder="مثال: EX101" required />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <h4 class="section-subtitle">أسئلة الامتحان</h4>
+
+            <div class="question-builder card-inset">
+              <div class="form-group">
+                <label for="q-text">نص السؤال</label>
+                <input type="text" id="q-text" placeholder="اكتب السؤال هنا..." />
+              </div>
+              <div class="options-builder">
+                <div class="option-input-row">
+                  <input type="radio" name="correct-opt" value="0" checked title="الإجابة الصحيحة" />
+                  <input type="text" id="q-opt-0" placeholder="الاختيار الأول" />
+                </div>
+                <div class="option-input-row">
+                  <input type="radio" name="correct-opt" value="1" title="الإجابة الصحيحة" />
+                  <input type="text" id="q-opt-1" placeholder="الاختيار الثاني" />
+                </div>
+                <div class="option-input-row">
+                  <input type="radio" name="correct-opt" value="2" title="الإجابة الصحيحة" />
+                  <input type="text" id="q-opt-2" placeholder="الاختيار الثالث" />
+                </div>
+                <div class="option-input-row">
+                  <input type="radio" name="correct-opt" value="3" title="الإجابة الصحيحة" />
+                  <input type="text" id="q-opt-3" placeholder="الاختيار الرابع" />
+                </div>
+              </div>
+              <small class="hint-text">حدد الدائرة بجانب الاختيار الصحيح ثم اضغط "إضافة السؤال للقائمة".</small>
+              <button type="button" id="btn-add-question" class="btn btn-outline btn-block mt-8">➕ إضافة السؤال للقائمة</button>
+            </div>
+
+            <div id="draft-questions-list" class="draft-list"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block mt-12">💾 حفظ الامتحان</button>
+          </form>
+        </div>
+
+        <div class="section-title-bar">
+          <h3>📋 الامتحانات المضافة</h3>
+        </div>
+        <div id="teacher-exams-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 2: إضافة مذكرة -->
+      <div id="t-tab-notes" class="tab-panel">
+        <div class="card">
+          <h3>📄 إضافة مذكرة جديدة</h3>
+          <form id="form-add-note">
+            <div class="form-group">
+              <label for="note-title">اسم المذكرة</label>
+              <input type="text" id="note-title" placeholder="مثال: ملخص الحملة الفرنسية" required />
+            </div>
+            <div class="form-group">
+              <label for="note-file">رفع المذكرة من التليفون / الجهاز</label>
+              <input type="file" id="note-file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">📤 رفع وحفظ المذكرة</button>
+          </form>
+        </div>
+        <div class="section-title-bar">
+          <h3>📚 المذكرات المرفوعة</h3>
+        </div>
+        <div id="teacher-notes-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 3: إضافة فيديو -->
+      <div id="t-tab-videos" class="tab-panel">
+        <div class="card">
+          <h3>🎬 إضافة فيديو جديد</h3>
+          <form id="form-add-video">
+            <div class="form-group">
+              <label for="video-title">اسم الفيديو</label>
+              <input type="text" id="video-title" placeholder="مثال: شرح الدرس الأول تاريخ" required />
+            </div>
+            <div class="form-group">
+              <label for="video-file">اختيار الفيديو من الموبايل / الجهاز</label>
+              <input type="file" id="video-file" accept="video/*" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">📤 رفع وحفظ الفيديو</button>
+          </form>
+        </div>
+        <div class="section-title-bar">
+          <h3>🎥 الفيديوهات المرفوعة</h3>
+        </div>
+        <div id="teacher-videos-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 4: معارف محمود -->
+      <div id="t-tab-mahmoud" class="tab-panel">
+        <div class="card mahmoud-banner">
+          <h3>🌟 معارف محمود</h3>
+          <p>قسم خاص بالمبرمج محمود لنشر الفيديوهات، الصوتيات والموسيقى، المذكرات، والمحتوى العام لجميع مستخدمي المنصة.</p>
+          <form id="form-add-mahmoud" class="mt-12">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="mahmoud-title">عنوان المحتوى</label>
+                <input type="text" id="mahmoud-title" placeholder="مثال: خريطة ذهنية للتاريخ" required />
+              </div>
+              <div class="form-group">
+                <label for="mahmoud-type">نوع المحتوى</label>
+                <select id="mahmoud-type">
+                  <option value="note">مذكرة / ملف</option>
+                  <option value="video">فيديو</option>
+                  <option value="audio">موسيقى / صوت</option>
+                  <option value="post">منشور نصي</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mahmoud-desc">وصف أو نص (اختياري)</label>
+              <textarea id="mahmoud-desc" rows="2" placeholder="اكتب وصفاً أو ملاحظة..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="mahmoud-file">رفع ملف من التليفون (فيديو / موسيقى / مذكرة)</label>
+              <input type="file" id="mahmoud-file" accept="video/*,audio/*,.pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-block">🚀 نشر في معارف محمود</button>
+          </form>
+        </div>
+        <div id="teacher-mahmoud-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 5: الإعدادات -->
+      <div id="t-tab-settings" class="tab-panel">
+        <div id="teacher-settings-mount"></div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="t-tab-exams"><span>📝</span><small>الامتحان</small></button>
+      <button class="nav-item" data-target="t-tab-notes"><span>📄</span><small>المذكرات</small></button>
+      <button class="nav-item" data-target="t-tab-videos"><span>🎬</span><small>الفيديو</small></button>
+      <button class="nav-item" data-target="t-tab-mahmoud"><span>🌟</span><small>معارف محمود</small></button>
+      <button class="nav-item" data-target="t-tab-settings"><span>⚙️</span><small>الإعدادات</small></button>
+    </nav>
+  </section>
+
+  <!-- 6. لوحة تحكم الطالب -->
+  <section id="screen-student-dash" class="screen dashboard-screen">
+    <header class="dash-header">
+      <div class="dash-brand">
+        <img src="./assets/icon.svg" alt="المايسترو" class="app-icon-xs" />
+        <div>
+          <h2 id="student-greeting">مرحباً بك</h2>
+          <span id="student-teacher-badge" class="sub-tag">كود المدرس: ---</span>
+        </div>
+      </div>
+      <button id="btn-student-logout" class="btn-icon-outline" title="تسجيل الخروج">خروج</button>
+    </header>
+
+    <main class="dash-main">
+      <!-- تبويب 1: دخول الامتحان -->
+      <div id="s-tab-exam" class="tab-panel active">
+        <div id="student-exam-entry" class="card">
+          <h3>📝 دخول الامتحان</h3>
+          <p class="hint-text">أدخل كود الامتحان الذي أعطاه لك المدرس للبدء فوراً بالتصحيح التلقائي.</p>
+          <form id="form-enter-exam" class="mt-12">
+            <div class="form-group">
+              <label for="student-exam-code-input">كود الامتحان</label>
+              <input type="text" id="student-exam-code-input" placeholder="مثال: EX101" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">🚀 ابدأ الامتحان الآن</button>
+          </form>
+        </div>
+
+        <!-- شاشة أداء الامتحان -->
+        <div id="student-exam-runner" class="card hidden">
+          <div class="exam-runner-top">
+            <div>
+              <h3 id="runner-exam-title">اسم الامتحان</h3>
+              <span id="runner-exam-meta" class="sub-tag"></span>
+            </div>
+            <div id="exam-timer-badge" class="timer-badge">00:00</div>
+          </div>
+          <div id="runner-questions-container" class="runner-questions"></div>
+          <button id="btn-submit-exam" class="btn btn-primary btn-lg btn-block mt-12">✅ تسليم الامتحان والتصحيح</button>
+        </div>
+
+        <!-- شاشة نتيجة الامتحان -->
+        <div id="student-exam-result" class="card hidden"></div>
+      </div>
+
+      <!-- تبويب 2: المذكرات -->
+      <div id="s-tab-notes" class="tab-panel">
+        <div class="section-title-bar"><h3>📚 مذكرات المدرس</h3></div>
+        <div id="student-notes-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 3: الفيديوهات -->
+      <div id="s-tab-videos" class="tab-panel">
+        <div class="section-title-bar"><h3>🎬 فيديوهات الشرح</h3></div>
+        <div id="student-videos-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 4: معارف محمود -->
+      <div id="s-tab-mahmoud" class="tab-panel">
+        <div class="section-title-bar"><h3>🌟 معارف محمود</h3></div>
+        <div id="student-mahmoud-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 5: امتحاناتي -->
+      <div id="s-tab-my-exams" class="tab-panel">
+        <div class="section-title-bar"><h3>🏆 امتحاناتي ودرجاتي</h3></div>
+        <div id="student-my-exams-list" class="items-list"></div>
+      </div>
+
+      <!-- تبويب 6: الإعدادات -->
+      <div id="s-tab-settings" class="tab-panel">
+        <div id="student-settings-mount"></div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav bottom-nav-6">
+      <button class="nav-item active" data-target="s-tab-exam"><span>📝</span><small>الامتحان</small></button>
+      <button class="nav-item" data-target="s-tab-notes"><span>📄</span><small>المذكرات</small></button>
+      <button class="nav-item" data-target="s-tab-videos"><span>🎬</span><small>الفيديو</small></button>
+      <button class="nav-item" data-target="s-tab-mahmoud"><span>🌟</span><small>معارف محمود</small></button>
+      <button class="nav-item" data-target="s-tab-my-exams"><span>🏆</span><small>امتحاناتي</small></button>
+      <button class="nav-item" data-target="s-tab-settings"><span>⚙️</span><small>الإعدادات</small></button>
+    </nav>
+  </section>
+
+  <!-- مودال مراجعة التصحيح -->
+  <div id="modal-review" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-review-title">مراجعة التصحيح</h3>
+        <button id="btn-close-review" class="btn btn-sm btn-outline">إغلاق</button>
+      </div>
+      <div id="modal-review-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- قالب الإعدادات المشترك -->
+  <template id="tpl-settings">
+    <div class="card dev-card">
+      <div class="dev-badge">👨‍💻 المطور</div>
+      <h3>المبرمج محمود كليب</h3>
+      <p>تطوير وتصميم منصة المايسترو التعليمية</p>
+      <div class="dev-actions">
+        <a href="tel:01112244710" class="btn btn-primary btn-sm">📞 اتصال: 01112244710</a>
+        <a href="https://wa.me/201112244710" target="_blank" rel="noopener" class="btn btn-gold btn-sm">💬 واتساب</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ إعدادات التطبيق</h3>
+      <div class="setting-row">
+        <div>
+          <strong>الوضع الليلي (Dark Mode)</strong>
+          <small class="hint-text">تبديل مظهر التطبيق بين الفاتح والداكن</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline js-toggle-theme">تبديل المظهر</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>حجم الخط</strong>
+          <small class="hint-text">تكبير أو تصغير خط القراءة</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline js-toggle-font">عادي / كبير</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>إعادة ضبط البيانات التجريبية</strong>
+          <small class="hint-text">استرجاع البيانات الافتراضية للمنصة</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger js-reset-demo">إعادة ضبط</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="./app.js"></script>
 </body>
-  </html>index.html
+</html>
